@@ -1,0 +1,36 @@
+footer{
+    background-color: rgb(244, 206, 20);
+    display:flex;
+    align-items: center;
+    justify-content:center;
+    margin: 10pt;
+    border-radius: 8px;
+  }
+
+  .dish {
+    width: 60pt;
+    height: auto;
+    margin-right: 10pt;
+    display: flex;
+    align-items: center;
+    margin: 10pt;
+  }
+
+  .title1 {
+    margin-left: 30pt;
+  }
+  .list1 {
+    display:flex;
+    flex-direction: column;
+    margin-right: 30pt;
+  }
+
+  .title2 {
+    margin-left: 30pt;
+  }
+
+  .lis2{
+    display:flex;
+    flex-direction: column;
+    margin: 10pt;
+  }

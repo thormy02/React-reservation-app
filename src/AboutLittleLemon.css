@@ -1,0 +1,57 @@
+.about {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: #ee9972;
+    padding: 20pt;
+    gap: 20pt;
+    flex-wrap: wrap;
+}
+
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-left: 30pt;
+}
+
+
+.about-images {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 40px;
+    margin-right: 20pt;
+    margin-top: 20pt;
+}
+
+
+.about-photo {
+    width: 100%;
+    max-width: 300pt;
+    height: auto;
+    border-radius: 8px;
+}
+
+
+.about-title {
+     font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+
+.about-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 600pt;
+    color: #333;
+    text-align: justify;
+    margin-left: 40pt;
+}
+
+
