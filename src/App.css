@@ -1,3 +1,8 @@
+:root {
+    --color-primary-green: #495E57;
+    --font-body: 'Karla', sans-serif;
+}
+
 .App {
   text-align: center;
 }

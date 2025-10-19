@@ -1,57 +1,102 @@
-.about {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    background-color: #ee9972;
-    padding: 20pt;
-    gap: 20pt;
-    flex-wrap: wrap;
+
+:root {
+    --primary-color: #495E57;
+    --secondary-color: #F4CE14;
+    --accent-color: #EE9972;
+    --text-color: #333333;
+    --corner-radius: 16px;
+    --padding-sides: 5%;
 }
 
+.about {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--accent-color);
+    padding: 60pt var(--padding-sides);
+    gap: 40pt;
+    flex-wrap: wrap;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
 
 .about-text {
-    flex: 1;
+    flex: 1 1 500px;
     min-width: 300px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    margin-left: 30pt;
+    padding: 0;
 }
+
+.about-title {
+     font-size: clamp(2rem, 6vw, 50pt);
+     color: var(--primary-color);
+     margin-bottom: 25px;
+}
+
+.about-description {
+    font-size: clamp(1rem, 2.2vw, 20pt);
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--text-color);
+    text-align: justify;
+    margin: 10px 0;
+    padding: 0;
+}
+
+
+/* Image */
 
 
 .about-images {
-    flex: 1;
+    flex: 1 1 500px;
     min-width: 300px;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 40px;
-    margin-right: 20pt;
-    margin-top: 20pt;
+    align-items: center;
+    gap: 30px;
+    padding: 0;
+    justify-content: space-evenly;
 }
-
 
 .about-photo {
     width: 100%;
-    max-width: 300pt;
+    max-width: 500px;
     height: auto;
-    border-radius: 8px;
+    border-radius: var(--corner-radius);
+    object-fit: cover;
 }
 
 
-.about-title {
-     font-size: 1.5rem;
-    margin-bottom: 10px;
+.about-images img:nth-child(2) {
+    transform: translate(25px, 0);
 }
 
 
-.about-description {
-    font-size: 1rem;
-    line-height: 1.6;
-    max-width: 600pt;
-    color: #333;
-    text-align: justify;
-    margin-left: 40pt;
-}
 
+/* (Mobile) */
+
+
+@media (max-width: 1000px) {
+    .about {
+        flex-direction: column;
+        padding: 40pt 5%;
+        gap: 20pt;
+    }
+
+    .about-text,
+    .about-images {
+        flex-basis: auto;
+    }
+
+    .about-images {
+        align-items: center; 
+        width: 100%;
+    }
+
+    .about-images img:nth-child(2) {
+        transform: none;
+    }
+}
 

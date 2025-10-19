@@ -1,15 +1,99 @@
+
+:root {
+    --primary-color: #495E57;
+    --secondary-color: #F4CE14;
+    --accent-color: #FBDABD;
+    --text-color: #333333;
+    --corner-radius: 16px;
+}
+
+/* Mobile */
+
 .container {
-    background-color: rgb(251, 218, 187);
+    background-color: var(--accent-color);
+    padding: 20px;
+    min-height: 100vh;
 }
 
-label,
-input {
-    display:flex;
-    flex-direction:column;
-    align-items: center;
-    justify-content: center;
-    margin: 10pt;
-    margin-top: 1pt;
-    font-size: medium;
+.container h1 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 40pt;
 }
 
+.container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+label {
+    font-size: 18pt;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+
+input[type="date"],
+input[type="number"],
+select {
+    padding: 10px;
+    border: 1px solid var(--primary-color);
+    border-radius: var(--corner-radius);
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16pt;
+    color: var(--text-color);
+}
+
+/* Button */
+input[type="submit"],
+input[type="button"] {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-size: 18pt;
+    font-weight: bold;
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--corner-radius);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover:not(:disabled),
+input[type="button"]:hover {
+    background-color: #ffd700;
+}
+
+input[type="submit"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Media Query (Desktop View) */
+
+
+@media (min-width: 768px) {
+    .container form {
+        max-width: 800px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    input[type="submit"],
+    input[type="button"] {
+        grid-column: span 2;
+    }
+}
+
+
+.container form > * {
+    display: flex;
+    flex-direction: column;
+}

@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import React from "react";
 import './Bookinpage.css';
 
-const BookingForm = ({ availableTimes, updateTimes }) => {
+const BookingForm = ({ availableTimes, updateTimes, submitAPI, selectedDate }) => {
     const [values, setValues] = useState ({
         date: '',
         time: '',
@@ -14,9 +14,20 @@ const BookingForm = ({ availableTimes, updateTimes }) => {
         setValues({...values,[e.target.name]: e.target.value});
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(values);
+        try {
+            const success = await submitAPI(values);
+            if (success) {
+                alert('Reservation submitted succesfully!');
+                resetFun();
+            } else {
+            alert('Failed to submit reservation. Please try again.');
+            }
+        } catch (error) {
+            console.error('submission failed', error);
+            alert('An error ocurred during submission');
+        }
     };
 
     const resetFun = () => {
@@ -28,20 +39,37 @@ const BookingForm = ({ availableTimes, updateTimes }) => {
     })
     }
 
+    useEffect(() => {
+        if (selectedDate) {
+            setValues(prev => ({
+                ...prev,
+                date: selectedDate.toISOString().split('T')[0],
+            }));
+        }
+    }, [selectedDate]);
+
+      const isFormValid = values.time !== '' && values.date !== '' && values.guests !== '' && values.occasion !== '';
+
     return(
         <div className="container">
-            <h1>reservation</h1>
+            <h1>Reserve a table</h1>
+
             <form onSubmit={handleSubmit}>
+
                 <label htmlFor="res-date">Choose date</label>
                 <input
+                data-testid="fecha"
                 type="date"
                 id="res-date"
                 name="date"
-                onChange={handleChanges}
+                onChange={(e) => {
+                    handleChanges (e);
+                    updateTimes(e.target.value);
+                }}
                 required
-                value={values.date}>
+                value={values.date}
+                >
                 </input>
-
                 <label htmlFor="res-time">Choose time</label>
                 <select
                 id="res-time"
@@ -50,7 +78,7 @@ const BookingForm = ({ availableTimes, updateTimes }) => {
                 required
                 value={values.time}>
                     <option value="">Select time</option>
-                    {availableTimes.map((time) => (
+                    {availableTimes?.map((time) => (
                     <option data-testid="time" key={time} value={time}>{time}</option>
                     ))}
                 </select>
@@ -58,13 +86,13 @@ const BookingForm = ({ availableTimes, updateTimes }) => {
                 <label htmlFor="guests">Number of guests</label>
                 <input
                 type="number"
-                placeholder="1"
-                min="1"
-                max="10"
+                placeholder="Please select guests"
                 id="guests"
                 name="guests"
                 onChange={handleChanges}
                 required
+                minLength="1"
+                maxLength="10"
                 value={values.guests}>
                 </input>
 
@@ -72,6 +100,7 @@ const BookingForm = ({ availableTimes, updateTimes }) => {
                 <select
                 id="occasion"
                 name="occasion"
+                required
                 onChange={handleChanges}
                 value={values.occasion}>
                     <option value="">Select occasion</option>
@@ -79,7 +108,7 @@ const BookingForm = ({ availableTimes, updateTimes }) => {
                     <option>Anniversary</option>
                 </select>
 
-                <input type="submit" value="Make Your reservation"></input>
+                <input type="submit" value="Make Your reservation" disabled={!isFormValid}></input>
                 <input type="button" value="Reset" onClick={resetFun}></input>
             </form>
         </div>

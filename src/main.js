@@ -1,16 +1,12 @@
-import React, { useReducer } from "react";
+/* global fetchAPI, submitAPI */
+import React, { useReducer, useState } from "react";
 import './main.css';
 import BookingForm from "./Bookinpage";
+import { useNavigate } from "react-router-dom";
 
-const initializeTimes = () => {
-    return ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"]
-};
 
 const timesReducer = (state, action) => {
     switch(action.type) {
-        case 'Update_times' :
-            return state;
-
         case 'Set_times':
             return action.payload;
 
@@ -20,21 +16,42 @@ const timesReducer = (state, action) => {
 };
 
 const Main = () => {
-    const [availableTimes, dispatch] = useReducer(timesReducer, initializeTimes());
+    const [availableTimes, dispatch] = useReducer(timesReducer, []);
+    const [selectedDate, setSelectedDate] = useState(new Date());
+    const navigate = useNavigate();
 
-    const updateTimes = (selectedDate) => {
-        const newAvailableTimes = ["18:00"];
-        dispatch({ type: 'Set_times', payload: newAvailableTimes });
-    }
+    const updateTimes = (date) => {
+        const dateObj = new Date(date);
+        setSelectedDate(dateObj);
+
+        try{
+            const times = fetchAPI(dateObj);
+            dispatch({type: 'Set_times', payload: times});
+        } catch(error){
+            console.error('Error updating times:', error);
+        }
+    };
+
+
+    const submitForm = async (FormData) => {
+        try {
+            const response = await submitAPI(FormData);
+            if (response) {
+                navigate('/Confirmed')
+                return response;
+            }
+        } catch (error) {
+            console.error("Form error")
+        }
+    };
 
     return (
         <main>
             <div className="flex-container">
-                <h1 className="flex-item">Little Lemon Chicago</h1>
-                <h2 className="flex-item">Reservation</h2>
-                 <BookingForm availableTimes={availableTimes} updateTimes={updateTimes} />
-                <button className="flex-item">Reserve a table</button>
-                <img alt="reserve a table" src="/photos/restaurant.jpg"></img>
+                 <BookingForm
+                 availableTimes={availableTimes}
+                 updateTimes={updateTimes}
+                 submitAPI={submitForm}/>
             </div>
         </main>
     );

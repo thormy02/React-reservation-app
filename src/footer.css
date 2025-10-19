@@ -1,36 +1,64 @@
 footer{
-    background-color: rgb(244, 206, 20);
+    background-color: #F4CE14;
     display:flex;
     align-items: center;
-    justify-content:center;
+    justify-content: space-around;
     margin: 10pt;
     border-radius: 8px;
-  }
+    padding: 10pt 0;
+    flex-wrap: wrap; 
+}
 
-  .dish {
+.dish {
     width: 60pt;
     height: auto;
-    margin-right: 10pt;
+    margin: 10pt;
     display: flex;
     align-items: center;
-    margin: 10pt;
-  }
+    justify-content: center;
+}
 
-  .title1 {
-    margin-left: 30pt;
-  }
-  .list1 {
+.title1, .title2 {
+    margin: 10pt 0 5pt 0; 
+    align-self: flex-start;
+}
+
+.list1, .list2 {
     display:flex;
     flex-direction: column;
-    margin-right: 30pt;
-  }
+    flex-basis: auto; 
+    margin: 10pt 30pt;
+    padding: 0;
+    list-style: none;
+}
 
-  .title2 {
-    margin-left: 30pt;
-  }
+/* Media Query para responsividad en pantallas pequeñas */
+@media (max-width: 600px) {
+    footer {
+        flex-direction: column;
+        align-items: center; 
+        justify-content: center;
+    }
 
-  .lis2{
-    display:flex;
-    flex-direction: column;
-    margin: 10pt;
-  }
+    .dish, .title1, .title2, .list1, .list2 {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .dish {
+        width: 60pt;
+        max-width: 100%;
+        margin-bottom: 20pt;
+    }
+    
+    .title1, .title2 {
+        align-self: center;
+    }
+
+    .list1, .list2 {
+        align-items: center;
+        margin-bottom: 20pt;
+    }
+}
